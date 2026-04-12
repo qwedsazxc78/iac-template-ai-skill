@@ -1,6 +1,16 @@
 # iac-template-ai-skill
 
+[![Terraform](https://img.shields.io/badge/Terraform-%3E%3D1.0-844FBA?style=flat-square&logo=terraform)](https://developer.hashicorp.com/terraform/install)
+[![GKE](https://img.shields.io/badge/GKE-Kubernetes-326CE5?style=flat-square&logo=kubernetes)](https://cloud.google.com/kubernetes-engine)
+[![Helm](https://img.shields.io/badge/Helm-v3-0F1689?style=flat-square&logo=helm)](https://helm.sh/)
+[![LICENSE](https://img.shields.io/badge/LICENSE-MIT-green?style=flat-square)](LICENSE)
+[![AI Skill](https://img.shields.io/badge/AI%20Skill-devops--ai--skill-blue?style=flat-square)](https://github.com/qwedsazxc78/devops-ai-skill)
+
+[English](README.md) | [繁體中文](README.zh-TW.md)
+
 A minimal GKE Terraform template for beginners to practice Infrastructure as Code. Mirrors production patterns from [eye-of-horus](https://github.com/qwedsazxc78/eye-of-horus) at a reduced scope.
+
+> Powered by [devops-ai-skill](https://github.com/qwedsazxc78/devops-ai-skill) — AI-powered DevOps agents for Claude Code, Codex CLI, and Gemini CLI.
 
 ## Prerequisites
 

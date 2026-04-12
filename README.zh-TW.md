@@ -1,0 +1,85 @@
+# iac-template-ai-skill
+
+[![Terraform](https://img.shields.io/badge/Terraform-%3E%3D1.0-844FBA?style=flat-square&logo=terraform)](https://developer.hashicorp.com/terraform/install)
+[![GKE](https://img.shields.io/badge/GKE-Kubernetes-326CE5?style=flat-square&logo=kubernetes)](https://cloud.google.com/kubernetes-engine)
+[![Helm](https://img.shields.io/badge/Helm-v3-0F1689?style=flat-square&logo=helm)](https://helm.sh/)
+[![LICENSE](https://img.shields.io/badge/LICENSE-MIT-green?style=flat-square)](LICENSE)
+[![AI Skill](https://img.shields.io/badge/AI%20Skill-devops--ai--skill-blue?style=flat-square)](https://github.com/qwedsazxc78/devops-ai-skill)
+
+[English](README.md) | [繁體中文](README.zh-TW.md)
+
+一個精簡的 GKE Terraform 範本，專為初學者練習 Infrastructure as Code 而設計。參照 [eye-of-horus](https://github.com/qwedsazxc78/eye-of-horus) 的正式環境架構，以較小規模呈現。
+
+> 由 [devops-ai-skill](https://github.com/qwedsazxc78/devops-ai-skill) 驅動 — 支援 Claude Code、Codex CLI 及 Gemini CLI 的 AI DevOps 代理。
+
+## 前置需求
+
+- [Terraform](https://developer.hashicorp.com/terraform/install) >= 1.0
+- [gcloud CLI](https://cloud.google.com/sdk/docs/install)
+- [pre-commit](https://pre-commit.com/#install)
+- [devops-ai-skill](https://github.com/qwedsazxc78/devops-ai-skill)（Horus 代理）
+- 已啟用計費的 GCP 專案
+- 預先建立的 VPC 網路與子網路，並設定好 Pod 與 Service 的次要 IP 範圍（或修改 `dev-app.json` 中的預設值以符合您的網路配置）
+
+> **注意：** `application/infra/dev-app.json` 中的值為預設範例。請在執行 `terraform apply` 前，替換為您實際的 GCP VPC 網路、子網路及次要範圍名稱。
+
+## 快速開始
+
+```bash
+# 複製儲存庫
+git clone <repo-url>
+cd iac-template-ai-skill
+
+# 安裝 pre-commit hooks
+make setup
+
+# 驗證 Terraform 設定
+make check
+
+# 使用 Horus 代理探索（需安裝 devops-ai-skill）
+# *validate    — 驗證 Terraform 設定
+# *full        — 完整流程檢查
+```
+
+## 檔案結構
+
+```
+application/
+├── 0-provider.tf         # 第 0 層：Provider 與 backend
+├── 1-variables.tf        # 第 1 層：輸入變數
+├── 2-main.tf             # 第 2 層：Locals 與設定載入
+├── 3-gke.tf              # 第 3 層：GKE 叢集資源
+├── 3-gke-package.tf      # 第 3 層：Helm 套件編排
+├── 10-outputs.tf         # 第 10 層：輸出
+├── infra/
+│   └── dev-app.json      # 環境專屬設定
+└── modules/helm/
+    ├── ingress-nginx/    # NGINX Ingress Controller
+    └── cert-manager/     # TLS 憑證管理
+```
+
+### 分層命名慣例
+
+| 層級 | 用途 | 範例 |
+|------|------|------|
+| 0 | Provider 與 backend 設定 | `0-provider.tf` |
+| 1 | 輸入變數 | `1-variables.tf` |
+| 2 | Locals、資料來源、API 啟用 | `2-main.tf` |
+| 3 | 核心資源（GKE、Helm 套件） | `3-gke.tf`、`3-gke-package.tf` |
+| 4-9 | 輔助資源（IAM、網路、儲存） | — |
+| 10 | 輸出 | `10-outputs.tf` |
+
+## 練習題
+
+搭配 [devops-ai-skill](https://github.com/qwedsazxc78/devops-ai-skill) 的 Horus 代理進行練習：
+
+1. **驗證** — 執行 `*validate` 查看驗證報告
+2. **安全性稽核** — 執行 `*security` 檢視發現項目並修正
+3. **升級 Helm** — 執行 `*upgrade` 檢查是否有更新版本的 Chart
+4. **新增 staging 環境** — 建立 `infra/stg-app.json` 並部署第二個環境
+5. **新增模組** — 執行 `*scaffold` 產生新的 Helm 模組（例如 `external-dns`）
+6. **設定 CI/CD** — 執行 `*cicd` 產生 CI pipeline
+
+## 授權條款
+
+MIT
