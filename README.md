@@ -11,7 +11,7 @@
 
 > A minimal GKE Terraform template for beginners to practice Infrastructure as Code — powered by **Horus agent** from [devops-ai-skill](https://github.com/qwedsazxc78/devops-ai-skill), supporting **Claude Code**, **OpenAI Codex CLI**, **Google Gemini CLI**, and **Google Antigravity**.
 
-🚀 [Quick Start](#quick-start) · 📂 [File Structure](#file-structure) · 🏗️ [Helm Modules](#helm-modules) · 📝 [Exercises](#exercises) · 🔧 [Horus Commands](#horus-commands) · 🌐 [GitHub Repo](https://github.com/qwedsazxc78/iac-template-ai-skill)
+🚀 [Quick Start](#quick-start) · 📦 [Installation](#installation) · 📂 [File Structure](#file-structure) · 🏗️ [Helm Modules](#helm-modules) · 📝 [Exercises](#exercises) · 🔧 [Horus Commands](#horus-commands) · 🌐 [GitHub Repo](https://github.com/qwedsazxc78/iac-template-ai-skill)
 
 [English](README.md) | [繁體中文](README.zh-TW.md)
 
@@ -27,6 +27,62 @@
 - Pre-created VPC network and subnet with secondary IP ranges for pods and services (or modify `dev-app.json` placeholders to match your network)
 
 > **Note:** The values in `application/infra/dev-app.json` are placeholders. Replace them with your actual GCP VPC network, subnet, and secondary range names before running `terraform apply`.
+
+## Installation
+
+Install [devops-ai-skill](https://github.com/qwedsazxc78/devops-ai-skill) to unlock the Horus agent and `*` commands used throughout this template.
+
+### Global Install (recommended)
+
+Install once, available across ALL projects:
+
+```bash
+git clone https://github.com/qwedsazxc78/devops-ai-skill.git
+cd devops-ai-skill
+bash scripts/install-global.sh          # Auto-detect installed CLIs
+```
+
+Auto-detects **Claude Code** / **OpenAI Codex CLI** / **Google Gemini CLI** / **Google Antigravity** and installs to their global config paths.
+
+<details>
+<summary><strong>Global Install Options</strong></summary>
+
+```bash
+bash scripts/install-global.sh --all            # Force all platforms
+bash scripts/install-global.sh --claude         # Claude Code only
+bash scripts/install-global.sh --codex          # Codex CLI only
+bash scripts/install-global.sh --gemini         # Gemini CLI only
+bash scripts/install-global.sh --antigravity    # Antigravity only
+bash scripts/install-global.sh --status         # Check install status
+bash scripts/install-global.sh --uninstall      # Remove global installs
+```
+
+</details>
+
+<details>
+<summary><strong>Marketplace (Claude Code only)</strong></summary>
+
+```bash
+/plugin marketplace add qwedsazxc78/devops-ai-skill
+/plugin install devops@devops-ai-skill
+```
+
+</details>
+
+<details>
+<summary><strong>Cross-Platform (npx skills) — Skills only</strong></summary>
+
+```bash
+# Auto-detects installed AI agents and routes skills accordingly
+npx skills add qwedsazxc78/devops-ai-skill
+
+# Update
+npx skills update
+```
+
+</details>
+
+> See [devops-ai-skill](https://github.com/qwedsazxc78/devops-ai-skill) for the full installation guide and per-repo install options.
 
 ## Quick Start
 

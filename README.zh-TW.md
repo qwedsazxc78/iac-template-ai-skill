@@ -11,7 +11,7 @@
 
 > 一個精簡的 GKE Terraform 初學者範本 — 由 [devops-ai-skill](https://github.com/qwedsazxc78/devops-ai-skill) 的 **Horus 代理**驅動，支援 **Claude Code**、**OpenAI Codex CLI**、**Google Gemini CLI** 及 **Google Antigravity**。
 
-🚀 [快速開始](#快速開始) · 📂 [檔案結構](#檔案結構) · 🏗️ [Helm 模組](#helm-模組) · 📝 [練習題](#練習題) · 🔧 [Horus 指令](#horus-指令) · 🌐 [GitHub Repo](https://github.com/qwedsazxc78/iac-template-ai-skill)
+🚀 [快速開始](#快速開始) · 📦 [安裝](#安裝) · 📂 [檔案結構](#檔案結構) · 🏗️ [Helm 模組](#helm-模組) · 📝 [練習題](#練習題) · 🔧 [Horus 指令](#horus-指令) · 🌐 [GitHub Repo](https://github.com/qwedsazxc78/iac-template-ai-skill)
 
 [English](README.md) | [繁體中文](README.zh-TW.md)
 
@@ -27,6 +27,62 @@
 - 預先建立的 VPC 網路與子網路，並設定好 Pod 與 Service 的次要 IP 範圍（或修改 `dev-app.json` 中的預設值以符合您的網路配置）
 
 > **注意：** `application/infra/dev-app.json` 中的值為預設範例。請在執行 `terraform apply` 前，替換為您實際的 GCP VPC 網路、子網路及次要範圍名稱。
+
+## 安裝
+
+安裝 [devops-ai-skill](https://github.com/qwedsazxc78/devops-ai-skill) 以啟用 Horus 代理與本範本所使用的 `*` 指令。
+
+### 全域安裝（推薦）
+
+只需安裝一次，即可在所有專案中使用：
+
+```bash
+git clone https://github.com/qwedsazxc78/devops-ai-skill.git
+cd devops-ai-skill
+bash scripts/install-global.sh          # 自動偵測已安裝的 CLI
+```
+
+自動偵測 **Claude Code** / **OpenAI Codex CLI** / **Google Gemini CLI** / **Google Antigravity** 並安裝至全域設定路徑。
+
+<details>
+<summary><strong>全域安裝選項</strong></summary>
+
+```bash
+bash scripts/install-global.sh --all            # 強制安裝所有平台
+bash scripts/install-global.sh --claude         # 僅安裝 Claude Code
+bash scripts/install-global.sh --codex          # 僅安裝 Codex CLI
+bash scripts/install-global.sh --gemini         # 僅安裝 Gemini CLI
+bash scripts/install-global.sh --antigravity    # 僅安裝 Antigravity
+bash scripts/install-global.sh --status         # 檢查安裝狀態
+bash scripts/install-global.sh --uninstall      # 移除全域安裝
+```
+
+</details>
+
+<details>
+<summary><strong>Marketplace（僅限 Claude Code）</strong></summary>
+
+```bash
+/plugin marketplace add qwedsazxc78/devops-ai-skill
+/plugin install devops@devops-ai-skill
+```
+
+</details>
+
+<details>
+<summary><strong>跨平台（npx skills）— 僅 Skills</strong></summary>
+
+```bash
+# 自動偵測已安裝的 AI 代理並對應安裝 skills
+npx skills add qwedsazxc78/devops-ai-skill
+
+# 更新
+npx skills update
+```
+
+</details>
+
+> 完整安裝說明與單一專案安裝方式請參考 [devops-ai-skill](https://github.com/qwedsazxc78/devops-ai-skill)。
 
 ## 快速開始
 
