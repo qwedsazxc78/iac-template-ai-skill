@@ -8,6 +8,10 @@ A minimal GKE Terraform template for beginners to practice Infrastructure as Cod
 - [gcloud CLI](https://cloud.google.com/sdk/docs/install)
 - [pre-commit](https://pre-commit.com/#install)
 - [devops-ai-skill](https://github.com/qwedsazxc78/devops-ai-skill) (for Horus agent)
+- A GCP project with billing enabled
+- Pre-created VPC network and subnet with secondary IP ranges for pods and services (or modify `dev-app.json` placeholders to match your network)
+
+> **Note:** The values in `application/infra/dev-app.json` are placeholders. Replace them with your actual GCP VPC network, subnet, and secondary range names before running `terraform apply`.
 
 ## Quick Start
 
@@ -51,7 +55,7 @@ application/
 | 0 | Provider and backend configuration | `0-provider.tf` |
 | 1 | Input variables | `1-variables.tf` |
 | 2 | Locals, data sources, API enablement | `2-main.tf` |
-| 3 | Core resources (GKE, Helm packages) | `3-gke.tf` |
+| 3 | Core resources (GKE, Helm packages) | `3-gke.tf`, `3-gke-package.tf` |
 | 4-9 | Supporting resources (IAM, networking, storage) | — |
 | 10 | Outputs | `10-outputs.tf` |
 

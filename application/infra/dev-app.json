@@ -1,0 +1,9 @@
+{
+  "vpc_network": "iac-template-vpc",
+  "vpc_subnetwork": "iac-template-subnet-dev",
+  "ip_range_pods": "iac-template-pods-dev",
+  "ip_range_services": "iac-template-svc-dev",
+  "node_machine_type": "e2-medium",
+  "node_count": 1,
+  "max_node_count": 3
+}
