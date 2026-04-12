@@ -4,13 +4,18 @@
 [![GKE](https://img.shields.io/badge/GKE-Kubernetes-326CE5?style=flat-square&logo=kubernetes)](https://cloud.google.com/kubernetes-engine)
 [![Helm](https://img.shields.io/badge/Helm-v3-0F1689?style=flat-square&logo=helm)](https://helm.sh/)
 [![LICENSE](https://img.shields.io/badge/LICENSE-MIT-green?style=flat-square)](LICENSE)
+[![MODULES](https://img.shields.io/badge/MODULES-2-orange?style=flat-square)](#helm-模組)
+[![EXERCISES](https://img.shields.io/badge/EXERCISES-6-blueviolet?style=flat-square)](#練習題)
+[![AGENT](https://img.shields.io/badge/AGENT-Horus-critical?style=flat-square)](https://github.com/qwedsazxc78/devops-ai-skill)
 [![AI Skill](https://img.shields.io/badge/AI%20Skill-devops--ai--skill-blue?style=flat-square)](https://github.com/qwedsazxc78/devops-ai-skill)
+
+> 一個精簡的 GKE Terraform 初學者範本 — 由 [devops-ai-skill](https://github.com/qwedsazxc78/devops-ai-skill) 的 **Horus 代理**驅動，支援 **Claude Code**、**OpenAI Codex CLI**、**Google Gemini CLI** 及 **Google Antigravity**。
+
+🚀 [快速開始](#快速開始) · 📂 [檔案結構](#檔案結構) · 🏗️ [Helm 模組](#helm-模組) · 📝 [練習題](#練習題) · 🔧 [Horus 指令](#horus-指令) · 🌐 [GitHub Repo](https://github.com/qwedsazxc78/iac-template-ai-skill)
 
 [English](README.md) | [繁體中文](README.zh-TW.md)
 
-一個精簡的 GKE Terraform 範本，專為初學者練習 Infrastructure as Code 而設計。參照 [eye-of-horus](https://github.com/qwedsazxc78/eye-of-horus) 的正式環境架構，以較小規模呈現。
-
-> 由 [devops-ai-skill](https://github.com/qwedsazxc78/devops-ai-skill) 驅動 — 支援 Claude Code、Codex CLI 及 Gemini CLI 的 AI DevOps 代理。
+---
 
 ## 前置需求
 
@@ -41,6 +46,17 @@ make check
 # *full        — 完整流程檢查
 ```
 
+## Horus 指令
+
+| 指令 | 用途 |
+|------|------|
+| `*validate` | 驗證 Terraform 設定 |
+| `*full` | 完整流程檢查（格式化、驗證、安全性、版本） |
+| `*security` | 安全性稽核（GKE 強化、IAM、Helm） |
+| `*upgrade` | 檢查並升級 Helm chart 版本 |
+| `*scaffold` | 產生新的 Helm 模組 |
+| `*cicd` | 分析並改善 CI/CD pipeline |
+
 ## 檔案結構
 
 ```
@@ -68,6 +84,13 @@ application/
 | 3 | 核心資源（GKE、Helm 套件） | `3-gke.tf`、`3-gke-package.tf` |
 | 4-9 | 輔助資源（IAM、網路、儲存） | — |
 | 10 | 輸出 | `10-outputs.tf` |
+
+## Helm 模組
+
+| 模組 | 版本 | 說明 |
+|------|------|------|
+| [ingress-nginx](application/modules/helm/ingress-nginx/) | v4.12.1 | NGINX Ingress Controller |
+| [cert-manager](application/modules/helm/cert-manager/) | v1.17.2 | TLS 憑證管理 |
 
 ## 練習題
 

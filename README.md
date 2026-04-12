@@ -4,13 +4,18 @@
 [![GKE](https://img.shields.io/badge/GKE-Kubernetes-326CE5?style=flat-square&logo=kubernetes)](https://cloud.google.com/kubernetes-engine)
 [![Helm](https://img.shields.io/badge/Helm-v3-0F1689?style=flat-square&logo=helm)](https://helm.sh/)
 [![LICENSE](https://img.shields.io/badge/LICENSE-MIT-green?style=flat-square)](LICENSE)
+[![MODULES](https://img.shields.io/badge/MODULES-2-orange?style=flat-square)](#helm-modules)
+[![EXERCISES](https://img.shields.io/badge/EXERCISES-6-blueviolet?style=flat-square)](#exercises)
+[![AGENT](https://img.shields.io/badge/AGENT-Horus-critical?style=flat-square)](https://github.com/qwedsazxc78/devops-ai-skill)
 [![AI Skill](https://img.shields.io/badge/AI%20Skill-devops--ai--skill-blue?style=flat-square)](https://github.com/qwedsazxc78/devops-ai-skill)
+
+> A minimal GKE Terraform template for beginners to practice Infrastructure as Code — powered by **Horus agent** from [devops-ai-skill](https://github.com/qwedsazxc78/devops-ai-skill), supporting **Claude Code**, **OpenAI Codex CLI**, **Google Gemini CLI**, and **Google Antigravity**.
+
+🚀 [Quick Start](#quick-start) · 📂 [File Structure](#file-structure) · 🏗️ [Helm Modules](#helm-modules) · 📝 [Exercises](#exercises) · 🔧 [Horus Commands](#horus-commands) · 🌐 [GitHub Repo](https://github.com/qwedsazxc78/iac-template-ai-skill)
 
 [English](README.md) | [繁體中文](README.zh-TW.md)
 
-A minimal GKE Terraform template for beginners to practice Infrastructure as Code. Mirrors production patterns from [eye-of-horus](https://github.com/qwedsazxc78/eye-of-horus) at a reduced scope.
-
-> Powered by [devops-ai-skill](https://github.com/qwedsazxc78/devops-ai-skill) — AI-powered DevOps agents for Claude Code, Codex CLI, and Gemini CLI.
+---
 
 ## Prerequisites
 
@@ -41,6 +46,17 @@ make check
 # *full        — full pipeline check
 ```
 
+## Horus Commands
+
+| Command | Purpose |
+|---------|---------|
+| `*validate` | Validate Terraform configuration |
+| `*full` | Full pipeline check (format, validate, security, versions) |
+| `*security` | Security audit (GKE hardening, IAM, Helm) |
+| `*upgrade` | Check and upgrade Helm chart versions |
+| `*scaffold` | Generate a new Helm module |
+| `*cicd` | Analyze and improve CI/CD pipeline |
+
 ## File Structure
 
 ```
@@ -68,6 +84,13 @@ application/
 | 3 | Core resources (GKE, Helm packages) | `3-gke.tf`, `3-gke-package.tf` |
 | 4-9 | Supporting resources (IAM, networking, storage) | — |
 | 10 | Outputs | `10-outputs.tf` |
+
+## Helm Modules
+
+| Module | Version | Description |
+|--------|---------|-------------|
+| [ingress-nginx](application/modules/helm/ingress-nginx/) | v4.12.1 | NGINX Ingress Controller |
+| [cert-manager](application/modules/helm/cert-manager/) | v1.17.2 | TLS Certificate Manager |
 
 ## Exercises
 
