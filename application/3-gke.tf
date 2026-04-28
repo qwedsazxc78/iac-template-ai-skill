@@ -24,6 +24,26 @@ resource "google_container_cluster" "primary" {
     channel = "REGULAR"
   }
 
+  # DEMO: removed for stage demo — private_cluster_config disabled (public endpoint exposed)
+  # private_cluster_config {
+  #   enable_private_nodes    = true
+  #   enable_private_endpoint = false
+  #   master_ipv4_cidr_block  = "172.16.0.0/28"
+  # }
+
+  # DEMO: removed for stage demo — master_authorized_networks_config disabled (no IP allowlist)
+  # master_authorized_networks_config {
+  #   cidr_blocks {
+  #     cidr_block   = "0.0.0.0/0"
+  #     display_name = "all"
+  #   }
+  # }
+
+  # DEMO: removed for stage demo — workload_identity_config disabled (Workload Identity off)
+  # workload_identity_config {
+  #   workload_pool = "${var.project_id}.svc.id.goog"
+  # }
+
   # Deletion protection (disable for dev template)
   deletion_protection = false
 }

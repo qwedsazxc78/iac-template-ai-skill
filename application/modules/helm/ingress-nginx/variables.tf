@@ -12,7 +12,7 @@ variable "name" {
 variable "install_version" {
   description = "Helm chart version"
   type        = string
-  default     = "4.12.1"
+  default     = "4.7.0"
 }
 
 variable "namespace" {

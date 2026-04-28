@@ -13,8 +13,8 @@ terraform {
       version = "~> 3.0"
     }
     helm = {
-      source  = "hashicorp/helm"
-      version = "~> 3.0"
+        source  = "hashicorp/helm"
+        version = "~> 3.0"
     }
   }
 }
@@ -23,8 +23,8 @@ terraform {
 # PROVIDERS
 ##################################################################################
 provider "google" {
-  project = var.project_id
-  region  = var.region
+    project = var.project_id
+    region  = var.region
 }
 
 data "google_client_config" "default" {}
